@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta name="Description" content="Бібліотека аудіо- та відеоресурсів Rosa Bella. Лабораторна робота №9, варіант 9.">
+<meta name="Keywords" content="Rosa Bella, аудіо, відео, медіабібліотека">
+<title>Медіатека Rosa Bella</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print"
+      title="Основний стиль Rosa Bella" class="main-style">
+<link rel="stylesheet" href="css/js.css" type="text/css" media="all">
+<link rel="stylesheet" href="css/media.css" type="text/css" media="all">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml" sizes="any"
+      title="Іконка сайту Rosa Bella" class="site-icon" media="all">
+<script src="js/media.js"></script>
+</head>
+<body onload="initMedia()">
+
+<div id="wrapper" class="page">
+
+  <header class="site-header" id="top">
+    <h1>Медіатека Rosa Bella</h1>
+    <h5 class="subtitle">Музика для магазину, відеоуроки та фото товарів</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео" class="current">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+
+    <!-- ================= Меню бібліотеки на тегах форм ================= -->
+    <aside class="sidebar media-menu">
+      <form id="lib-menu" name="libMenu" action="#" onsubmit="return false">
+        <fieldset>
+          <legend>Розділ бібліотеки</legend>
+          <label><input type="radio" name="section" value="all" checked onchange="showSection(this.value)"> Усе</label><br>
+          <label><input type="radio" name="section" value="audio" onchange="showSection(this.value)"> Аудіо</label><br>
+          <label><input type="radio" name="section" value="video" onchange="showSection(this.value)"> Відео</label><br>
+          <label><input type="radio" name="section" value="photo" onchange="showSection(this.value)"> Фото</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Аудіо</legend>
+          <select id="audio-select" onchange="setAudio(this.selectedIndex)">
+            <option value="morning" selected>Ранкова кава</option>
+            <option value="evening">Рожевий вечір</option>
+            <option value="winter">Зимовий розпродаж</option>
+          </select>
+          <label for="volume">Гучність: <output id="vol-out" for="volume">80</output>%</label>
+          <input type="range" id="volume" min="0" max="100" value="80" oninput="setVolume(this.value)">
+          <label><input type="checkbox" id="loop-box" onchange="setLoop(this.checked)"> Повторювати трек</label><br>
+          <label><input type="checkbox" id="next-box" checked> Далі грати наступний</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Відео</legend>
+          <select id="video-select" onchange="setVideo(this.selectedIndex)">
+            <option value="cream" selected>Як наносити крем</option>
+            <option value="collection">Нова колекція Dermia Winter</option>
+            <option value="shop">Наш магазин у Чернівцях</option>
+          </select>
+          <label for="speed">Швидкість:</label>
+          <select id="speed" onchange="setSpeed(this.value)">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Пошук</legend>
+          <input type="search" id="media-search" list="media-list" placeholder="назва треку або відео">
+          <datalist id="media-list">
+            <option value="Ранкова кава">
+            <option value="Рожевий вечір">
+            <option value="Зимовий розпродаж">
+            <option value="Як наносити крем">
+            <option value="Нова колекція Dermia Winter">
+            <option value="Наш магазин у Чернівцях">
+          </datalist>
+          <input type="button" value="Знайти і відтворити" class="small-btn" onclick="findMedia()">
+        </fieldset>
+
+        <fieldset>
+          <legend>Підтримка форматів</legend>
+          <input type="button" value="Перевірити браузер" class="small-btn" onclick="checkSupport()">
+          <div id="support-result" class="support"></div>
+        </fieldset>
+      </form>
+    </aside>
+
+    <main class="main">
+
+      <p id="now-playing" class="info-line">Оберіть трек або відео в меню бібліотеки.</p>
+
+      <!-- ================= Аудіо ================= -->
+      <section class="article lib-part" id="audio-part">
+        <h2>Аудіо</h2>
+        <figure class="player">
+          <audio id="audio-player" controls preload="metadata">
+            <source src="audio/morning.mp3" type="audio/mpeg">
+            <source src="audio/morning.ogg" type="audio/ogg">
+            Ваш браузер не підтримує тег audio.
+            <a href="audio/morning.mp3">Завантажити трек</a>
+          </audio>
+          <figcaption id="audio-caption">Ранкова кава</figcaption>
+        </figure>
+
+        <ol class="playlist" id="playlist">
+          <li onclick="setAudio(0)">Ранкова кава <span>0:08</span></li>
+          <li onclick="setAudio(1)">Рожевий вечір <span>0:13</span></li>
+          <li onclick="setAudio(2)">Зимовий розпродаж <span>0:09</span></li>
+        </ol>
+      </section>
+
+      <!-- ================= Відео ================= -->
+      <section class="article lib-part" id="video-part">
+        <h2>Відео</h2>
+        <figure class="player">
+          <video id="video-player" width="480" height="270" controls poster="video/cream.jpg" preload="metadata">
+            <source src="video/cream.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+            <source src="video/cream.webm" type='video/webm; codecs="vp8, vorbis"'>
+            Тег video не підтримується вашим браузером.
+            <a href="video/cream.mp4">Завантажити відео</a>
+          </video>
+          <figcaption id="video-caption">Як наносити крем</figcaption>
+        </figure>
+
+        <div class="thumbs">
+          <figure onclick="setVideo(0)">
+            <img src="video/cream.jpg" alt="Як наносити крем" width="150" height="84">
+            <figcaption>Як наносити крем</figcaption>
+          </figure>
+          <figure onclick="setVideo(1)">
+            <img src="video/collection.jpg" alt="Нова колекція" width="150" height="84">
+            <figcaption>Нова колекція</figcaption>
+          </figure>
+          <figure onclick="setVideo(2)">
+            <img src="video/shop.jpg" alt="Наш магазин" width="150" height="84">
+            <figcaption>Наш магазин</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= Фото ================= -->
+      <section class="article lib-part" id="photo-part">
+        <h2>Фото товарів</h2>
+        <div class="thumbs">
+          <figure>
+            <img src="img/cream.svg" alt="Крем Dermia" width="110" height="110">
+            <figcaption>Крем Dermia</figcaption>
+          </figure>
+          <figure>
+            <img src="img/lipstick.svg" alt="Помада Rosa" width="110" height="110">
+            <figcaption>Помада Rosa</figcaption>
+          </figure>
+          <figure>
+            <img src="img/bottle.svg" alt="Тонік Naturelle" width="110" height="110">
+            <figcaption>Тонік Naturelle</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= Інші способи вбудовування ================= -->
+      <section class="article lib-part" id="other-part">
+        <h2>Інші способи вбудовування</h2>
+        <div class="thumbs">
+          <figure>
+            <embed src="img/lipstick.svg" type="image/svg+xml" width="146" height="146">
+            <noembed>Браузер не підтримує embed</noembed>
+            <figcaption>&lt;embed&gt;: фото товару</figcaption>
+          </figure>
+          <figure>
+            <object data="video/shop.jpg" type="image/jpeg" width="260" height="146">
+              <param name="src" value="video/shop.jpg">
+              <a href="video/shop.mp4">Завантажити відео</a>
+            </object>
+            <figcaption>&lt;object&gt; + &lt;param&gt;: постер відео</figcaption>
+          </figure>
+          <figure>
+            <iframe src="img/variant9.svg" width="260" height="146" title="Малюнок у фреймі"></iframe>
+            <figcaption>&lt;iframe&gt;: малюнок SVG</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <p class="to-top">
+        <a href="#top" class="btn" title="На початок сторінки" accesskey="t">&uarr; На початок</a>
+      </p>
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.
+      Музику та відео створено автором для навчальної роботи.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

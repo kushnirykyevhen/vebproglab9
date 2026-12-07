@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta name="Description" content="Растровий малюнок на полотні canvas. Лабораторна робота №8, варіант 9.">
+<meta name="Keywords" content="Rosa Bella, canvas, растрова графіка, анімація">
+<title>Полотно canvas (Rosa Bella)</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print"
+      title="Основний стиль Rosa Bella" class="main-style">
+<link rel="stylesheet" href="css/js.css" type="text/css" media="all">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml" sizes="any"
+      title="Іконка сайту Rosa Bella" class="site-icon" media="all">
+<script src="js/canvas.js"></script>
+<style>
+  .canvas-box { text-align: center; padding: 12px; background-color: #fff;
+                border: 1px solid #f1b6c9; border-radius: 6px; }
+  canvas { border: 1px dashed #c2185b; max-width: 100%; cursor: crosshair; }
+  .status { font-weight: bold; color: #880e4f; }
+</style>
+</head>
+<body>
+
+<div id="wrapper" class="page">
+
+  <header class="site-header" id="top">
+    <h1>Растрова графіка</h1>
+    <h5 class="subtitle">Малюнок варіанта №9 на полотні canvas</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні" class="current">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <main class="main main-wide">
+
+      <section class="article" id="drawing">
+        <h2>Малюнок на полотні</h2>
+        <p>Фігури варіанта №9 намальовано методами контексту 2d. Кнопка «Запустити анімацію»
+           змушує деякі фігури обертатися, переміщатися та змінювати розмір. Клік мишею по полотну
+           додає ромб із градієнтною заливкою.</p>
+
+        <p class="btn-row">
+          <button type="button" class="small-btn" onclick="startAnim()">Запустити анімацію</button>
+          <button type="button" class="small-btn" onclick="stopAnim()">Зупинити</button>
+          <button type="button" class="small-btn" onclick="resetAnim()">Скинути</button>
+          <span id="status" class="status">Малюнок у початковому стані</span>
+        </p>
+
+        <div class="canvas-box">
+          <canvas id="drawingCanvas" width="560" height="380">
+            Браузер не підтримує тег canvas
+          </canvas>
+        </div>
+      </section>
+
+      <p class="to-top">
+        <a href="#top" class="btn" title="На початок сторінки" accesskey="t">&uarr; На початок</a>
+      </p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

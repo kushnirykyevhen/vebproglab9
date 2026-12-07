@@ -1,0 +1,109 @@
+@charset "UTF-8";
+
+/* Лабораторна робота №7. Стилі сторінки JavaScript. */
+
+.log {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  border: 1px solid #d89ab0;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.btn-row { margin-top: 8px; margin-bottom: 8px; line-height: 2.4; }
+
+.small-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  background-color: #c2185b;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.small-btn:hover { background-color: #880e4f; }
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 360px;
+  padding: 10px 14px;
+  color: #fff;
+  background-color: #880e4f;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  display: none;
+}
+
+#elements h2, #elements h3, #elements b, #elements i { cursor: pointer; }
+.wheel-title { color: #880e4f; margin-top: 10px; margin-bottom: 10px; }
+
+.info-line {
+  padding: 6px 10px;
+  margin-top: 10px;
+  background-color: #fde4ec;
+  border-left: 4px solid #c2185b;
+}
+
+.drag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.drag-item {
+  padding: 8px 12px;
+  background-color: #fff;
+  border: 2px solid #c2185b;
+  border-radius: 4px;
+  cursor: move;
+}
+
+.basket {
+  min-width: 220px;
+  min-height: 90px;
+  padding: 8px;
+  border: 2px dashed #8e24aa;
+  border-radius: 6px;
+  background-color: #f3e5f5;
+}
+.basket .drag-item { display: inline-block; margin: 3px; cursor: default; }
+.basket-active { background-color: #e1bee7; border-style: solid; }
+
+.scroll-box {
+  height: 90px;
+  overflow-y: scroll;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid #f1b6c9;
+  background-color: #fff;
+}
+
+.fs-js {
+  padding: 10px;
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+  background-color: #fff;
+}
+.fs-js img, .fs-js input[type="image"] { vertical-align: middle; margin-right: 8px; }
+
+.pics { display: flex; gap: 24px; justify-content: center; margin-top: 10px; }
+.pics figure { text-align: center; }
+.pic {
+  border: 3px solid transparent;
+  border-radius: 12px;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+#arr-n { padding: 3px; text-align: center; }
+#arr-n { width: 70px; }

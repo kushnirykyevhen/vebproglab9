@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta name="Description" content="Векторна графіка SVG на сайті Rosa Bella. Лабораторна робота №6, варіант 9.">
+<meta name="Keywords" content="Rosa Bella, SVG, векторна графіка, анімація">
+<title>Графіка SVG (Rosa Bella)</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print"
+      title="Основний стиль Rosa Bella" class="main-style">
+<link rel="stylesheet" href="css/svg.css" type="text/css" media="all">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml" sizes="any"
+      title="Іконка сайту Rosa Bella" class="site-icon" media="all">
+</head>
+<body>
+
+<div id="wrapper" class="page">
+
+  <header class="site-header" id="top">
+    <h1>Графіка SVG</h1>
+    <h5 class="subtitle">Малюнок варіанта №9: статичний, текст по кривій та анімація</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG" class="current">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <main class="main main-wide">
+
+      <p class="page-toc-line">
+        На цій сторінці:
+        <a href="#static">Статичний малюнок</a>
+        <a href="#curve">Текст по кривій</a>
+        <a href="#anim">Анімація</a>
+        <a href="#files">Зовнішній файл</a>
+      </p>
+
+      <!-- ===================== 1. Статичний малюнок ===================== -->
+      <section class="article" id="static">
+        <h2>1. Статичний малюнок</h2>
+        <p>Малюнок побудовано в системі координат, де одна одиниця дорівнює 50 пікселям,
+           а початок координат знаходиться в точці (90, 190) полотна SVG.</p>
+
+        <div class="svg-box">
+        <svg width="460" height="330" viewBox="0 0 460 330" id="pic-static">
+          <title>Варіант 9. Статичний малюнок</title>
+          <desc>Шість квадратів, прямокутник, три кола та осі координат з поділками.</desc>
+
+          <defs>
+            <!-- квадрат 1x1, який потім багато разів використовується через use -->
+            <symbol id="square" viewBox="0 0 50 50" width="50" height="50">
+              <rect x="0.75" y="0.75" width="48.5" height="48.5" fill="blue" stroke="black" stroke-width="1.5"/>
+            </symbol>
+            <!-- стрілка для осей -->
+            <polygon id="arrow" points="0,0 -12,-6 -12,6" fill="black"/>
+          </defs>
+
+          <!-- квадрати -->
+          <g id="squares">
+            <use href="#square" x="90"  y="90"/>   <!-- (0..1, 1..2)  -->
+            <use href="#square" x="340" y="90"/>   <!-- (5..6, 1..2)  -->
+            <use href="#square" x="290" y="190"/>  <!-- (4..5, -1..0) -->
+            <use href="#square" x="90"  y="240"/>  <!-- (0..1, -2..-1) -->
+            <use href="#square" x="240" y="240"/>  <!-- (3..4, -2..-1) -->
+            <use href="#square" x="340" y="240"/>  <!-- (5..6, -2..-1) -->
+          </g>
+
+          <!-- прямокутник та кола -->
+          <g fill="blue" stroke="black" stroke-width="1.5">
+            <rect x="190" y="40" width="100" height="50"/>      <!-- (2..4, 2..3) -->
+            <circle cx="190" cy="140" r="50"/>                  <!-- центр (2, 1) -->
+            <circle cx="290" cy="140" r="50"/>                  <!-- центр (4, 1) -->
+            <circle cx="190" cy="240" r="50"/>                  <!-- центр (2, -1) -->
+          </g>
+
+          <!-- осі координат -->
+          <g stroke="black" stroke-width="2">
+            <line x1="20" y1="190" x2="430" y2="190"/>
+            <line x1="90" y1="315" x2="90" y2="15"/>
+          </g>
+          <use href="#arrow" x="440" y="190"/>
+          <use href="#arrow" transform="translate(90,5) rotate(-90)"/>
+
+          <!-- поділки: polyline для осі X, path для осі Y -->
+          <polyline points="140,184 140,196 140,190 190,190 190,184 190,196 190,190 240,190 240,184 240,196 240,190 290,190 290,184 290,196 290,190 340,190 340,184 340,196"
+                    fill="none" stroke="black" stroke-width="1.5"/>
+          <path d="M84,140 h12 M84,90 h12 M84,240 h12 M84,290 h12" stroke="black" stroke-width="1.5"/>
+
+          <!-- підписи -->
+          <g font-family="Times New Roman, serif" font-size="16" fill="black">
+            <text x="74" y="208">0</text>
+            <text x="144" y="208">1</text>
+            <text x="194" y="208">2</text>
+            <text x="244" y="208">3</text>
+            <text x="294" y="208">4</text>
+            <text x="344" y="208">5</text>
+            <text x="72" y="145">1</text>
+            <text x="72" y="95">2</text>
+            <text x="66" y="245">-1</text>
+            <text x="66" y="295">-2</text>
+            <text x="430" y="212">X</text>
+            <text x="100" y="20">Y</text>
+          </g>
+        </svg>
+        </div>
+      </section>
+
+      <!-- ===================== 2. Текст по кривій ===================== -->
+      <section class="article" id="curve">
+        <h2>2. Текст по кривій</h2>
+        <p>Текст розміщено вздовж хвилястої кривої Безьє за допомогою тегу textPath.
+           Сам шлях задано в defs, а пунктиром він ще раз показаний на малюнку.</p>
+
+        <div class="svg-box">
+        <svg width="620" height="200" viewBox="0 0 620 200">
+          <desc>Напис «Rosa Bella» вздовж кривої та еліпс навколо логотипу.</desc>
+          <defs>
+            <path id="wave" d="M20,120 C120,20 220,20 310,110 S500,200 600,90"/>
+          </defs>
+          <use href="#wave" fill="none" stroke="#f1b6c9" stroke-width="2" stroke-dasharray="6 4"/>
+          <ellipse cx="120" cy="155" rx="48" ry="24" fill="#fde4ec" stroke="#c2185b" stroke-width="2"/>
+          <text x="120" y="162" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#880e4f">RB</text>
+          <text font-family="Georgia, serif" font-size="24" fill="#c2185b">
+            <textPath href="#wave" startOffset="3%">
+              Rosa Bella: краса у кожній лінії, турбота у кожній краплі
+              <animate attributeName="startOffset" values="0%;18%;0%" dur="8s" repeatCount="indefinite"/>
+            </textPath>
+          </text>
+        </svg>
+        </div>
+      </section>
+
+      <!-- ===================== 3. Анімація ===================== -->
+      <section class="article" id="anim">
+        <h2>3. Анімований малюнок</h2>
+        <p>Деякі фігури малюнка рухаються в часі: коло змінює колір, квадрат переміщається,
+           прямокутник обертається, нижнє коло змінює розмір, а правий нижній квадрат перекручується.</p>
+
+        <div class="svg-box">
+        <svg width="460" height="330" viewBox="0 0 460 330" id="pic-anim">
+          <desc>Анімація фігур варіанта 9 за допомогою animate та animateTransform.</desc>
+          <defs>
+            <symbol id="sq2" viewBox="0 0 50 50" width="50" height="50">
+              <rect x="0.75" y="0.75" width="48.5" height="48.5" fill="blue" stroke="black" stroke-width="1.5"/>
+            </symbol>
+          </defs>
+
+          <!-- нерухомі фігури -->
+          <use href="#sq2" x="340" y="90"/>
+          <use href="#sq2" x="90" y="240"/>
+          <use href="#sq2" x="240" y="240"/>
+          <circle cx="290" cy="140" r="50" fill="blue" stroke="black" stroke-width="1.5"/>
+
+          <!-- 3.1 зміна кольору -->
+          <circle cx="190" cy="140" r="50" fill="blue" stroke="black" stroke-width="1.5">
+            <animate attributeName="fill" values="blue;#ec407a;gold;blue" dur="4s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- 3.2 переміщення -->
+          <use href="#sq2" x="90" y="90">
+            <animateTransform attributeName="transform" type="translate"
+                              values="0,0; 0,-60; 60,-60; 0,0" dur="5s" repeatCount="indefinite"/>
+          </use>
+
+          <!-- 3.3 обертання навколо центру прямокутника (240, 65) -->
+          <rect x="190" y="40" width="100" height="50" fill="blue" stroke="black" stroke-width="1.5">
+            <animateTransform attributeName="transform" type="rotate"
+                              from="0 240 65" to="360 240 65" dur="6s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- 3.4 зміна розміру -->
+          <circle cx="190" cy="240" r="50" fill="blue" stroke="black" stroke-width="1.5">
+            <animate attributeName="r" values="50;25;50" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <g transform="translate(290,190)">
+            <rect width="50" height="50" fill="blue" stroke="black" stroke-width="1.5">
+              <animateTransform attributeName="transform" type="scale"
+                                values="1;0.5;1" dur="3s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+
+          <!-- 3.5 перекручування (skew) -->
+          <g transform="translate(340,240)">
+            <rect width="50" height="50" fill="blue" stroke="black" stroke-width="1.5">
+              <animateTransform attributeName="transform" type="skewX"
+                                values="0;30;0;-30;0" dur="4s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+
+          <!-- осі -->
+          <g stroke="black" stroke-width="2">
+            <line x1="20" y1="190" x2="430" y2="190"/>
+            <line x1="90" y1="315" x2="90" y2="15"/>
+          </g>
+          <polygon points="440,190 428,184 428,196" fill="black"/>
+          <polygon points="90,5 84,17 96,17" fill="black"/>
+          <g font-family="Times New Roman, serif" font-size="16">
+            <text x="74" y="208">0</text>
+            <text x="430" y="212">X</text>
+            <text x="100" y="20">Y</text>
+          </g>
+        </svg>
+        </div>
+
+        <ul class="anim-legend">
+          <li><b>колір:</b> ліве верхнє коло (animate, attributeName="fill")</li>
+          <li><b>переміщення:</b> лівий верхній квадрат (animateTransform type="translate")</li>
+          <li><b>обертання:</b> верхній прямокутник (animateTransform type="rotate")</li>
+          <li><b>розмір:</b> нижнє коло (animate r) та квадрат біля осі X (type="scale")</li>
+          <li><b>перекручування:</b> правий нижній квадрат (animateTransform type="skewX")</li>
+        </ul>
+      </section>
+
+      <!-- ===================== 4. Зовнішній SVG-файл ===================== -->
+      <section class="article" id="files">
+        <h2>4. Підключення SVG-файлу</h2>
+        <p>Той самий малюнок збережено в окремому файлі img/variant9.svg і підключено трьома способами.</p>
+        <div class="ext-row">
+          <figure class="ext">
+            <object data="img/variant9.svg" type="image/svg+xml" width="230" height="165">
+              <param name="src" value="img/variant9.svg">
+              Браузер не підтримує object
+            </object>
+            <figcaption>&lt;object&gt; + &lt;param&gt;</figcaption>
+          </figure>
+          <figure class="ext">
+            <embed src="img/variant9.svg" type="image/svg+xml" width="230" height="165">
+            <noembed>Браузер не підтримує embed</noembed>
+            <figcaption>&lt;embed&gt;</figcaption>
+          </figure>
+          <figure class="ext">
+            <iframe src="img/variant9.svg" width="230" height="165" title="SVG у фреймі"></iframe>
+            <figcaption>&lt;iframe&gt;</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <p class="to-top">
+        <a href="#top" class="btn" title="На початок сторінки" accesskey="t">&uarr; На початок</a>
+      </p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

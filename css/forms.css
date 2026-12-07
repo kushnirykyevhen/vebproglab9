@@ -1,0 +1,210 @@
+@charset "UTF-8";
+
+/* ============================================================
+   Лабораторна робота №5. Варіант 9. Сторінка форм.
+   Властивості шрифтів, тексту, пристроїв (друк) та звуку.
+   ============================================================ */
+
+/* ---------- 1. Шрифти ---------- */
+
+.lead-text {
+  font-family: 'Lucida Sans Unicode', Tahoma, Geneva, sans-serif;   /* 'Lucida Sans Unicode', Tahoma, Geneva */
+  font-weight: 300;                         /* font-weight: 300 */
+  font-size: 1.05rem;                       /* font-size: <розмір> */
+  font-style: normal;                       /* font-style: normal */
+}
+
+.lgd {
+  font-family: Times, "Times New Roman", serif;   /* font-family: Times */
+  font-variant: small-caps;                 /* font-variant: small-caps */
+  font-weight: 500;                         /* font-weight: 500 */
+  font-size: 1.2rem;
+  color: #880e4f;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+details summary {
+  font-family: cursive;                     /* font-family: cursive */
+  font-size: 1.1rem;
+  color: #c2185b;
+  cursor: pointer;
+}
+
+.help-text {
+  font: caption;                            /* font: caption (системний шрифт) */
+  text-indent: 5%;                          /* text-indent: <процент> */
+  margin-top: 6px;
+}
+
+.hint {
+  font-family: Geneva, Tahoma, sans-serif;  /* font-family: Geneva */
+  font-stretch: condensed;                  /* font-stretch: condensed */
+  font-size: 0.85rem;
+  color: #8a6a77;
+}
+
+.out-sum {
+  font-family: Tahoma, sans-serif;          /* font-family: Tahoma */
+  font-stretch: ultra-expanded;             /* font-stretch: ultra-expanded */
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #c2185b;
+}
+
+.out-line {
+  font-stretch: ultra-condensed;            /* font-stretch: ultra-condensed */
+  margin-left: 10px;
+  color: #880e4f;
+}
+
+/* ---------- 2. Текст ---------- */
+
+.lbl {
+  display: inline-block;
+  width: 230px;
+  text-align: right;                        /* text-align: right */
+  padding-right: 12px;
+  text-transform: capitalize;               /* text-transform: capitalize */
+  vertical-align: top;
+}
+
+#rules {
+  white-space: pre;                         /* white-space: pre */
+  overflow: auto;
+}
+
+.progress-line {
+  word-spacing: 4px;                        /* word-spacing: <розмір> */
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+
+/* ---------- 3. Оформлення елементів форми ---------- */
+
+.fs {
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+  padding: 10px 16px 14px 16px;
+  margin-bottom: 16px;
+  background-color: #fff;
+}
+
+.row {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+#order-form input[type="text"],
+#order-form input[type="tel"],
+#order-form input[type="password"],
+#order-form input[type="number"],
+#order-form input[type="datetime-local"],
+#order-form input[type="month"],
+#order-form select,
+#order-form textarea,
+#q {
+  padding: 5px 8px;
+  border: 1px solid #d89ab0;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  width: 280px;
+}
+
+#order-form textarea { width: 360px; }
+#count { width: 90px !important; }
+
+#order-form input:focus,
+#order-form select:focus,
+#order-form textarea:focus,
+#q:focus {
+  outline: 2px solid #ec407a;
+}
+
+/* поля з помилкою підсвічує JavaScript */
+#order-form .field-error {
+  border-color: #d32f2f;
+  background-color: #fdecea;
+}
+
+meter, progress { width: 220px; height: 18px; vertical-align: middle; }
+
+.buttons input, .buttons button { vertical-align: middle; margin-right: 8px; }
+
+.btn-send, .btn-check, .btn-reset, .btn-small {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  background-color: #c2185b;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn-check { background-color: #8e24aa; }
+.btn-reset { background-color: #9e9e9e; }
+.btn-small { padding: 6px 12px; }
+
+#img-send { border: 1px solid #f1b6c9; border-radius: 8px; background-color: #fff; }
+
+.errors { margin-top: 12px; padding: 0; }
+.show-err {
+  padding: 10px 14px;
+  border-left: 4px solid #d32f2f;
+  background-color: #fdecea;
+  color: #b71c1c;
+}
+.show-ok {
+  padding: 10px 14px;
+  border-left: 4px solid #2e7d32;
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+.errors ul { margin-left: 20px; margin-top: 4px; }
+
+/* ---------- 4. Пристрої: друк сторінки ---------- */
+
+@page {
+  size: landscape;                          /* size: landscape */
+  marks: none;                              /* marks: none */
+  margin: 1.5cm;
+}
+
+@media print {
+  #search { page-break-after: always; }     /* page-break-after: always */
+  #order  { page: auto; }                   /* page: auto */
+  p {
+    widows: 3;                              /* widows: <ціле> */
+    orphans: 3;                             /* orphans: <ціле> */
+  }
+  .buttons, .menu, .to-top { display: none; }
+}
+
+/* ---------- 5. Звукові стилі (для синтезаторів мовлення) ---------- */
+
+@media aural, speech {
+  h2 {
+    volume: x-loud;                         /* volume: x-loud */
+    voice-family: female;                   /* voice-family */
+    stress: 60;                             /* stress */
+    pitch-range: 70;                        /* pitch-range */
+    speech-rate: fast;                      /* speech-rate: fast */
+    cue-before: url("../sound/beep.wav");   /* cue-before */
+    cue-after: url("../sound/beep.wav");    /* cue-after */
+  }
+  .help-text, .hint {
+    volume: soft;                           /* volume: soft */
+    speech-rate: faster;                    /* speech-rate: faster */
+    azimuth: right-side;                    /* azimuth: right-side */
+    elevation: below;                       /* elevation: below */
+  }
+  .lgd {
+    cue: url("../sound/beep.wav") url("../sound/beep.wav");   /* cue: <сигнал>{1,2} */
+    speak: normal;                          /* speak: normal */
+  }
+  .out-sum {
+    speak-numeral: continuous;              /* speak-numeral: continuous */
+  }
+  #order {
+    play-during: url("../sound/bg.wav") mix repeat;   /* play-during: <uri> mix repeat */
+  }
+}

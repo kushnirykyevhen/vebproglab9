@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta name="Description" content="Оформлення замовлення косметики Rosa Bella за допомогою форм. Лабораторна робота №5, варіант 9.">
+<meta name="Keywords" content="Rosa Bella, форми, замовлення, косметика">
+<title>Замовлення Rosa Bella (форми)</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print"
+      title="Основний стиль Rosa Bella" class="main-style">
+<link rel="stylesheet" href="css/forms.css" type="text/css" media="all" class="forms-style">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml" sizes="any"
+      title="Іконка сайту Rosa Bella" class="site-icon" media="all">
+<script src="js/forms.js"></script>
+</head>
+<body onload="initForm()">
+
+<div id="wrapper" class="page">
+
+  <header class="site-header" id="top">
+    <h1>Замовлення косметики</h1>
+    <h5 class="subtitle">Пошук товару та оформлення замовлення в інтернет-магазині Rosa Bella</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми" class="current">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+
+    <main class="main main-wide">
+
+      <!-- ======================= Форма 1. Пошук товару ======================= -->
+      <section class="article" id="search">
+        <h2>Пошук товару</h2>
+        <p class="lead-text">Почніть вводити назву засобу, і браузер підкаже варіанти з каталогу.</p>
+
+        <form id="search-form" name="searchForm" action="#" dir="ltr" onsubmit="return checkSearch()">
+          <label id="lbl-search" class="lbl" for="q" form="search-form">Назва товару:</label>
+          <input type="search" id="q" name="q" list="goods-list" title="Введіть назву товару"
+                 placeholder="наприклад, крем" required>
+          <!-- <datalist>: id, dir, lang -->
+          <datalist id="goods-list" dir="ltr" lang="uk">
+            <option value="Крем для обличчя Dermia">
+            <option value="Сироватка Lumiere">
+            <option value="Тонік Naturelle">
+            <option value="Маска для волосся Naturelle">
+            <option value="Сонцезахисний крем SPF 50">
+            <option value="Помада Rosa Matte">
+          </datalist>
+          <input type="submit" value="Знайти" class="btn-small">
+          <output id="search-result" class="out-line" for="q" title="Результат пошуку" lang="uk"></output>
+        </form>
+      </section>
+
+      <!-- ======================= Форма 2. Замовлення ======================= -->
+      <section class="article" id="order">
+        <h2>Оформлення замовлення</h2>
+
+        <!-- <details>: style, title, open -->
+        <details open title="Як заповнити форму" style="margin-bottom: 14px;">
+          <summary>Як заповнити форму?</summary>
+          <p class="help-text">Поля, позначені зірочкою (*), обов'язкові. Після натискання кнопки
+            «Відправити інформацію» скрипт перевіряє всі поля і показує помилки під формою.</p>
+        </details>
+
+        <!-- <form>: dir, id, enctype, novalidate, action, accept -->
+        <form id="order-form" name="orderForm" action="#" method="post" dir="ltr"
+              enctype="multipart/form-data" accept="text/plain" novalidate
+              onsubmit="return checkForm()" onreset="resetForm()">
+
+          <!-- Набір полів 1: покупець -->
+          <fieldset class="fs" id="fs-client">
+            <legend class="lgd" id="lgd-client" title="Дані про покупця">Покупець</legend>
+
+            <div class="row">
+              <label id="lbl-name" class="lbl" for="client-name" form="order-form">Ім'я та прізвище *</label>
+              <input type="text" id="client-name" name="clientName" title="Ім'я та прізвище покупця"
+                     placeholder="Олена Коваль" required oninput="updateProgress()">
+            </div>
+
+            <div class="row">
+              <label id="lbl-phone" class="lbl" for="phone" form="order-form">Телефон *</label>
+              <input type="tel" id="phone" name="phone" title="Формат: +380XXXXXXXXX"
+                     pattern="\+380[0-9]{9}" placeholder="+380671234567" required oninput="updateProgress()">
+            </div>
+
+            <div class="row">
+              <label id="lbl-pass" class="lbl" for="pass" form="order-form">Пароль кабінету *</label>
+              <input type="password" id="pass" name="pass" title="Не менше 6 символів, літери та цифри"
+                     pattern="(?=.*[0-9])(?=.*[A-Za-z]).{6,}" required oninput="updateProgress()">
+            </div>
+
+            <!-- <keygen>: disabled, lang, style, title, name (застарілий тег) -->
+            <div class="row">
+              <label id="lbl-key" class="lbl" for="secure-key" form="order-form">Ключ захисту</label>
+              <keygen id="secure-key" name="secureKey" disabled lang="uk" title="Генерація ключа (тег застарів)"
+                      style="color: #999;">
+              <span class="hint">тег keygen застарів, браузери його не показують</span>
+            </div>
+          </fieldset>
+
+          <!-- Набір полів 2: товар -->
+          <fieldset class="fs" id="fs-goods">
+            <legend class="lgd" id="lgd-goods" title="Вибір товару">Товар</legend>
+
+            <div class="row">
+              <label id="lbl-product" class="lbl" for="product" form="order-form">Товар *</label>
+              <select id="product" name="product" required onchange="calcSum()">
+                <option value="0" selected>-- оберіть товар --</option>
+                <!-- <optgroup>: id, lang, title -->
+                <optgroup id="og-face" lang="uk" title="Догляд за обличчям" label="Обличчя">
+                  <option value="420">Крем для обличчя Dermia (420 грн)</option>
+                  <option value="560">Сироватка Lumiere (560 грн)</option>
+                  <option value="190">Тонік Naturelle (190 грн)</option>
+                </optgroup>
+                <optgroup id="og-hair" lang="uk" title="Догляд за волоссям" label="Волосся">
+                  <option value="310">Маска для волосся Naturelle (310 грн)</option>
+                  <option value="250">Шампунь Rosa Silk (250 грн)</option>
+                </optgroup>
+                <optgroup id="og-make" lang="en" title="Decorative cosmetics" label="Макіяж">
+                  <option value="280">Помада Rosa Matte (280 грн)</option>
+                  <option value="340">Туш Volume Up (340 грн)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="row">
+              <label id="lbl-count" class="lbl" for="count" form="order-form">Кількість *</label>
+              <input type="number" id="count" name="count" value="1" min="1" max="10" step="1"
+                     title="Від 1 до 10 штук" required oninput="calcSum()">
+            </div>
+
+            <div class="row">
+              <label id="lbl-color" class="lbl" for="pack-color" form="order-form">Колір пакування</label>
+              <input type="color" id="pack-color" name="packColor" value="#ec407a" title="Оберіть колір подарункового пакування">
+            </div>
+
+            <div class="row">
+              <span class="lbl">Сума замовлення:</span>
+              <!-- <output>: title, lang, class, for -->
+              <output id="sum" name="sum" class="out-sum" for="product count" title="Сума до сплати" lang="uk">0 грн</output>
+            </div>
+
+            <div class="row">
+              <label class="lbl" for="free-meter">До безкоштовної доставки:</label>
+              <meter id="free-meter" min="0" max="1000" low="400" high="800" optimum="1000" value="0">0 з 1000 грн</meter>
+              <span id="free-text" class="hint">потрібно ще 1000 грн</span>
+            </div>
+          </fieldset>
+
+          <!-- Набір полів 3: доставка -->
+          <fieldset class="fs" id="fs-delivery">
+            <legend class="lgd" id="lgd-delivery" title="Дата та адреса доставки">Доставка</legend>
+
+            <div class="row">
+              <label id="lbl-date" class="lbl" for="deliv-date" form="order-form">Дата і час доставки *</label>
+              <input type="datetime-local" id="deliv-date" name="delivDate" step="1800"
+                     min="2026-12-01T09:00" max="2026-12-31T20:00" title="Грудень 2026, з 9:00 до 20:00"
+                     required oninput="updateProgress()">
+            </div>
+
+            <div class="row">
+              <label id="lbl-month" class="lbl" for="next-month" form="order-form">Місяць наступної покупки</label>
+              <input type="month" id="next-month" name="nextMonth" min="2026-12" max="2027-12"
+                     title="Коли нагадати про нову покупку">
+            </div>
+
+            <div class="row">
+              <label id="lbl-addr" class="lbl" for="address" form="order-form">Адреса *</label>
+              <!-- <textarea>: id, placeholder, wrap, required, name, title -->
+              <textarea id="address" name="address" rows="3" cols="40" wrap="soft" required
+                        placeholder="Місто, вулиця, будинок, квартира" title="Адреса доставки"
+                        oninput="updateProgress()"></textarea>
+            </div>
+
+            <div class="row">
+              <label class="lbl" for="rules">Умови доставки</label>
+              <!-- <textarea>: disabled (тільки для читання) -->
+              <textarea id="rules" name="rules" rows="3" cols="40" disabled title="Умови доставки">Доставка по Чернівцях 1 день, по Україні 2-3 дні. Від 1000 грн безкоштовно.</textarea>
+            </div>
+          </fieldset>
+
+          <div class="progress-line">
+            Заповнено обов'язкових полів:
+            <progress id="fill-progress" max="7" value="0"></progress>
+            <span id="fill-text">0 з 7</span>
+          </div>
+
+          <div class="buttons">
+            <input type="submit" value="Відправити інформацію" class="btn-send">
+            <!-- <input type="image">: alt, height, formaction, formmethod, formtarget, formenctype -->
+            <input type="image" src="img/logo.svg" alt="Відправити через логотип" height="42"
+                   title="Відправити (кнопка-зображення)" formaction="#" formmethod="get"
+                   formtarget="_self" formenctype="application/x-www-form-urlencoded" id="img-send">
+            <!-- <button>: autofocus, formenctype, name, formtarget -->
+            <button type="button" name="checkBtn" formenctype="text/plain" formtarget="_self" autofocus
+                    onclick="checkForm()" class="btn-check">Перевірити</button>
+            <input type="reset" value="Очистити" class="btn-reset">
+          </div>
+
+          <div id="errors" class="errors"></div>
+        </form>
+      </section>
+
+      <p class="to-top">
+        <a href="#top" class="btn" title="На початок сторінки" accesskey="t">&uarr; На початок</a>
+      </p>
+
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>

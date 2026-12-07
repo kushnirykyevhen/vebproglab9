@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta name="Description" content="Новини вигаданої фірми Rosa Bella - продаж косметики.">
+<meta name="Keywords" content="новини, косметика, Rosa Bella, акції">
+<title>Новини фірми Rosa Bella</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print">
+</head>
+<body>
+
+<div id="wrapper" class="page">
+
+  <header class="site-header">
+    <h1>Новини фірми Rosa Bella</h1>
+    <h5 class="subtitle">Події, акції та нові надходження</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+
+    <main class="main">
+
+      <section class="article">
+        <h2>Карта сайту</h2>
+        <p>Клікабельний логотип поділено на три області, що ведуть на сторінки сайту.</p>
+        <figure class="figure">
+          <img src="img/logo.svg" alt="Rosa Bella - косметика та догляд" width="300" height="120"
+               title="Логотип Rosa Bella" usemap="#sitemap">
+          <map name="sitemap" id="sitemap">
+            <area class="zone" id="zone-author" shape="rect" coords="0,0,100,120" href="index.html"
+                  alt="Про автора" title="Перейти на сторінку автора">
+            <area class="zone" id="zone-company" shape="rect" coords="100,0,200,120" href="company.html"
+                  alt="Про фірму" title="Перейти на сторінку фірми">
+            <area class="zone" id="zone-news" shape="rect" coords="200,0,300,120" href="news.html"
+                  alt="Новини" title="Оновити новини">
+          </map>
+          <figcaption>Карта зображення: автор / фірма / новини</figcaption>
+        </figure>
+      </section>
+
+      <section class="article news-list">
+        <h2>Останні новини</h2>
+        <p>Усі події фірми Rosa Bella за осінь 2026 року — від відкриття складу до міжнародного партнерства.</p>
+
+        <div class="news-block" id="news1">
+          <h3>Відкриття нового складу</h3>
+          <p>
+            <time datetime="2026-09-15" lang="uk" class="date">15 вересня 2026</time> —
+            компанія Rosa Bella відкрила новий склад у Києві. Тепер доставка по місту
+            займатиме <mark>не більше одного дня</mark>.
+          </p>
+        </div>
+
+        <div class="news-block" id="news2">
+          <h3>Нова колекція з SPF-захистом</h3>
+          <p>
+            <time datetime="2026-09-28" lang="uk" class="date">28 вересня 2026</time> —
+            у каталозі з'явилися креми із захистом від ультрафіолету. Склад містить
+            вітамін C та оксид цинку ZnO.
+          </p>
+          <p>
+            Формула вітаміну C: C<sub class="chem" title="Шість атомів Карбону">6</sub>H<sub class="chem" title="Вісім атомів Гідрогену">8</sub>O<sub class="chem" title="Шість атомів Оксигену">6</sub>.
+            Рівень захисту: SPF 50<sup class="chem" id="spf-note">+</sup>.
+          </p>
+        </div>
+
+        <div class="news-block" id="news3">
+          <h3>Осінній розпродаж</h3>
+          <p>
+            <time datetime="2026-10-06" lang="uk" class="date">6 жовтня 2026</time> —
+            стартував осінній розпродаж: знижки до <span class="accent">40%</span>
+            на догляд за шкірою обличчя.
+          </p>
+          <p class="no-break">
+            Промокод для постійних клієнтів: ROSA<wbr class="soft">BELLA<wbr class="soft">AUTUMN<wbr class="soft">2026.
+          </p>
+        </div>
+
+        <div class="news-block" id="news4">
+          <h3>Міжнародне партнерство</h3>
+          <p>
+            Ми уклали угоду з виробниками з Японії. Слово «краса» японською:
+            <ruby>美<rp id="rp-open">(</rp><rt>bi</rt><rp>)</rp></ruby>.
+            Назва нашої марки у дзеркальному виводі:
+            <bdo lang="uk" dir="rtl" class="mirror">Rosa Bella</bdo>.
+          </p>
+        </div>
+      </section>
+
+      <section class="article">
+        <h2>Архів новин</h2>
+        <p class="scrollbox">
+          2025 рік. Січень — запуск сайту. Лютий — перша акція до Дня закоханих. Березень —
+          весняна колекція доглядових засобів. Квітень — партнерство з Naturelle (Польща).
+          Травень — безкоштовна доставка від 1000 грн. Червень — літня серія з SPF.
+          Липень — програма лояльності для постійних клієнтів. Серпень — розширення
+          асортименту засобів для волосся. Вересень — відкриття пункту видачі у Львові.
+          Жовтень — осінній розпродаж. Листопад — Чорна п'ятниця. Грудень — новорічні набори.
+        </p>
+      </section>
+
+    </main>
+
+    <aside class="sidebar">
+      <h3>Контакти</h3>
+      <p class="note">
+        Тел.: (044) 000-00-00<br>
+        Ел. пошта: <a href="mailto:info@rosabella.example">info@rosabella.example</a>
+      </p>
+      <h3>Календар новин</h3>
+      <table class="grid">
+        <thead>
+          <tr><th>Дата</th><th>Подія</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>15.09</td><td>Новий склад</td></tr>
+          <tr><td>28.09</td><td>SPF-колекція</td></tr>
+          <tr><td>06.10</td><td>Розпродаж</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">Осінь 2026</td></tr>
+        </tfoot>
+      </table>
+      <ul class="toc">
+        <li>Карта сайту</li>
+        <li>Останні новини</li>
+        <li>Архів новин</li>
+        <li></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <footer class="site-footer" title="Підвал сторінки">
+    <small>© 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>

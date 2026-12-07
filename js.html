@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta name="Description" content="Динамічні елементи сайту Rosa Bella на JavaScript. Лабораторна робота №7, варіант 9.">
+<meta name="Keywords" content="Rosa Bella, JavaScript, події, регулярні вирази, масиви">
+<title>JavaScript на сайті Rosa Bella</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print"
+      title="Основний стиль Rosa Bella" class="main-style">
+<link rel="stylesheet" href="css/js.css" type="text/css" media="all">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml" sizes="any"
+      title="Іконка сайту Rosa Bella" class="site-icon" media="all">
+<script src="js/events.js"></script>
+<script src="js/lab7.js"></script>
+</head>
+<!-- Завдання 1. Події головного вікна -->
+<body onload="pageLoaded()" onunload="pageUnload()" onresize="pageResize()"
+      onfocus="pageFocus()" onblur="pageBlur()"
+      onbeforeprint="beforePrint()" onafterprint="afterPrint()"
+      onpageshow="pageShow()" onpagehide="pageHide()"
+      ononline="goOnline()" onoffline="goOffline()"
+      onhashchange="hashChanged()" onpopstate="historyPop()"
+      onstorage="storageChanged(event)" onmessage="gotMessage(event)" onerror="pageError()">
+
+<div id="wrapper" class="page">
+
+  <header class="site-header" id="top">
+    <h1>JavaScript на сайті</h1>
+    <h5 class="subtitle">Події, інформація про сторінку, пошук у тексті та робота з масивами</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript" class="current">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <main class="main main-wide">
+
+      <p class="page-toc-line">
+        На цій сторінці:
+        <a href="#window">Події вікна</a>
+        <a href="#elements">Події елементів</a>
+        <a href="#run-task">Run Task</a>
+        <a href="#pictures">Малюнки</a>
+        <a href="#regex">Пошук у тексті</a>
+        <a href="#arrays">Array Task</a>
+      </p>
+
+      <!-- ============ 1. Події головного вікна ============ -->
+      <section class="article" id="window">
+        <h2>1. Події головного вікна</h2>
+        <p>Тег body має обробники подій вікна: onload, onunload, onresize, onfocus, onblur,
+           onbeforeprint, onafterprint, onpageshow, onpagehide, ononline, onoffline, onhashchange,
+           onpopstate, onstorage, onmessage, onerror. Кожна подія показує повідомлення в правому нижньому
+           куті та записується в журнал нижче.</p>
+        <p class="btn-row">
+          <button type="button" class="small-btn" onclick="location.hash = 'window'">Змінити адресу (#window)</button>
+          <button type="button" class="small-btn" onclick="history.back()">Назад по історії</button>
+          <button type="button" class="small-btn" onclick="sendMessage()">Надіслати postMessage</button>
+          <button type="button" class="small-btn" onclick="window.print()">Друк</button>
+          <button type="button" class="small-btn" onclick="makeError()">Викликати помилку</button>
+        </p>
+        <label for="event-log"><b>Журнал подій:</b></label>
+        <textarea id="event-log" class="log" rows="6" readonly></textarea>
+      </section>
+
+      <!-- ============ 2. Події елементів сторінки ============ -->
+      <section class="article" id="elements">
+        <h2 onclick="clickHeading(this)" ondblclick="dblHeading(this)"
+            title="Клацніть або двічі клацніть">2. Події заголовків та тексту</h2>
+
+        <h3 onmouseover="overHeading(this)" onmouseout="outHeading(this)"
+            onmousedown="downHeading(this)" onmouseup="upHeading(this)">
+            Наведіть мишу та натисніть на цей заголовок</h3>
+
+        <p>Слово <b id="bold-word" onclick="clickHeading(this)" ondblclick="dblHeading(this)">Rosa Bella</b>
+           змінює колір після кліку, а курсивне <i id="move-word" onmousemove="moveOver(event)"
+           onmouseout="outMove()">слово з координатами</i> показує, де знаходиться миша.</p>
+
+        <h4 onwheel="wheelHeading(event, this)" class="wheel-title">Покрутіть колесо миші над цим заголовком</h4>
+
+        <p><b>Перетягування:</b> перенесіть товар у кошик.</p>
+        <div class="drag-row">
+          <b class="drag-item" id="item-cream" draggable="true" ondragstart="dragStart(event)"
+             ondrag="dragging(event)" ondragend="dragEnd(event)">Крем Dermia</b>
+          <b class="drag-item" id="item-mask" draggable="true" ondragstart="dragStart(event)"
+             ondrag="dragging(event)" ondragend="dragEnd(event)">Маска Naturelle</b>
+          <b class="drag-item" id="item-lip" draggable="true" ondragstart="dragStart(event)"
+             ondrag="dragging(event)" ondragend="dragEnd(event)">Помада Rosa</b>
+
+          <div id="basket" class="basket" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)"
+               ondragover="dragOver(event)" ondrop="dropItem(event)">
+            <h5>Кошик</h5>
+            <span id="basket-count">порожньо</span>
+          </div>
+        </div>
+
+        <div class="scroll-box" onscroll="scrollBox(this)">
+          <h6>Новини Rosa Bella (прокрутіть цей блок)</h6>
+          <p>1 грудня стартує зимовий розпродаж зі знижками до 30%.</p>
+          <p>У каталозі з'явилась нова лінійка кремів Dermia Winter.</p>
+          <p>Безкоштовна доставка для замовлень від 1000 грн.</p>
+          <p>У грудні кожен покупець отримує пробник сироватки Lumiere.</p>
+          <p>Магазин на вулиці Головній працює без вихідних до 31 грудня.</p>
+        </div>
+        <p id="elem-info" class="info-line">Тут з'являтимуться повідомлення про події елементів.</p>
+      </section>
+
+      <!-- ============ 3. Run Task (варіант 3.9) ============ -->
+      <section class="article" id="run-task">
+        <h2>3. Run Task: масив images форми</h2>
+        <p>Варіант 3.9: вивести вміст масиву images однієї з форм. Форма «Вітрина» містить малюнки
+           товарів (теги img) та кнопку-зображення (input type="image").</p>
+
+        <form id="showcase" name="showcase" action="#" onsubmit="return false">
+          <fieldset class="fs-js">
+            <legend>Вітрина</legend>
+            <img src="img/cream.svg" alt="Крем Dermia" width="90" height="90" title="Крем">
+            <img src="img/lipstick.svg" alt="Помада Rosa" width="90" height="90" title="Помада">
+            <img src="img/bottle.svg" alt="Тонік Naturelle" width="90" height="90" title="Тонік">
+            <input type="image" src="img/logo.svg" alt="Логотип-кнопка" height="45">
+            <br>
+            <input type="button" value="Run Task" class="small-btn" onclick="runTask()">
+          </fieldset>
+          <textarea id="task-out" class="log" rows="9" readonly></textarea>
+        </form>
+      </section>
+
+      <!-- ============ 4. Події миші для малюнків ============ -->
+      <section class="article" id="pictures">
+        <h2>4. Малюнки, що реагують на мишу</h2>
+        <p>Наведіть мишу на малюнок, щоб він збільшився і змінився. Клацніть, щоб додати товар у вибране.</p>
+        <div class="pics">
+          <figure>
+            <img src="img/cream.svg" alt="Крем" width="120" height="120" class="pic" id="pic-cream"
+                 onmouseover="picOver(this, 'img/cream2.svg')" onmouseout="picOut(this, 'img/cream.svg')"
+                 onclick="picClick(this)">
+            <figcaption>Крем Dermia</figcaption>
+          </figure>
+          <figure>
+            <img src="img/lipstick.svg" alt="Помада" width="120" height="120" class="pic" id="pic-lip"
+                 onmouseover="picOver(this, 'img/lipstick2.svg')" onmouseout="picOut(this, 'img/lipstick.svg')"
+                 onclick="picClick(this)">
+            <figcaption>Помада Rosa</figcaption>
+          </figure>
+          <figure>
+            <img src="img/bottle.svg" alt="Тонік" width="120" height="120" class="pic" id="pic-bottle"
+                 onmouseover="picOver(this, 'img/bottle2.svg')" onmouseout="picOut(this, 'img/bottle.svg')"
+                 onclick="picClick(this)">
+            <figcaption>Тонік Naturelle</figcaption>
+          </figure>
+        </div>
+        <p id="fav-line" class="info-line">Вибране: нічого</p>
+      </section>
+
+      <!-- ============ 5. Пошук у тексті регулярними виразами ============ -->
+      <section class="article" id="regex">
+        <h2>5. Пошук інформації в тексті</h2>
+        <form id="regex-form" name="regexForm" action="#" onsubmit="return false">
+          <textarea id="src-text" class="log" rows="5">Компанія Rosa Bella працює з 2021 року. У каталозі 125 товарів, а крем коштує 420 грн. Кожна косметика має сертифікат, тому клієнти купують знову і знову. У грудні на полицях з'являться гарні гелі для душу та інші головні новинки. Нова колекція Dermia Winter надійде 15 грудня, кількість обмежена до 300 упаковок.</textarea>
+          <p class="btn-row">
+            Варіант 5.2.3: слова, що починаються на букву «г» і закінчуються буквою «і».
+            <input type="button" value="Пошук інформації" class="small-btn" onclick="searchText()">
+          </p>
+          <textarea id="regex-out" class="log" rows="8" readonly></textarea>
+        </form>
+      </section>
+
+      <!-- ============ 6. Array Task (варіант 6.9) ============ -->
+      <section class="article" id="arrays">
+        <h2>6. Array Task: середнє арифметичне</h2>
+        <p>Варіант 6.9: задано одновимірний масив A розміру N. Знайти середнє арифметичне елементів масиву.</p>
+        <form id="array-form" name="arrayForm" action="#" onsubmit="return false">
+          <p class="btn-row">
+            N = <input type="number" id="arr-n" value="10" min="1" max="50">
+            <input type="button" value="Array Task" class="small-btn" onclick="arrayTask()">
+          </p>
+          <textarea id="array-out" class="log" rows="6" readonly></textarea>
+        </form>
+      </section>
+
+      <p class="to-top">
+        <a href="#top" class="btn" title="На початок сторінки" accesskey="t">&uarr; На початок</a>
+      </p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

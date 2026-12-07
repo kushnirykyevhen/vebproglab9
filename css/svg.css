@@ -1,0 +1,48 @@
+@charset "UTF-8";
+
+/* Лабораторна робота №6. Стилі сторінки SVG. */
+
+.svg-box {
+  text-align: center;
+  padding: 14px;
+  margin-top: 10px;
+  background-color: #fff;
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+}
+
+.svg-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.anim-legend {
+  margin-top: 12px;
+  margin-left: 22px;
+  line-height: 1.6;
+}
+
+.ext-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.ext {
+  text-align: center;
+  padding: 8px;
+  background-color: #fff;
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+}
+
+.ext iframe { border: none; }
+
+.ext figcaption {
+  margin-top: 4px;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  color: #880e4f;
+}

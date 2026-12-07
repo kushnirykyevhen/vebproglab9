@@ -1,0 +1,70 @@
+@charset "UTF-8";
+
+/* Лабораторна робота №9. Стилі медіатеки. */
+
+.media-menu fieldset {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.media-menu legend {
+  padding: 0 4px;
+  font-weight: bold;
+  color: #880e4f;
+}
+
+.media-menu label { font-size: 0.9rem; line-height: 1.8; }
+.media-menu select,
+.media-menu input[type="search"] { width: 100%; padding: 4px; margin-bottom: 6px; }
+.media-menu input[type="range"] { width: 100%; }
+.media-menu .small-btn { margin-top: 4px; font-size: 0.85rem; }
+
+.support { margin-top: 6px; font-size: 0.85rem; line-height: 1.5; }
+
+.player {
+  text-align: center;
+  padding: 12px;
+  background-color: #fff;
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+}
+.player audio { width: 90%; }
+.player video { max-width: 100%; height: auto; background-color: #000; }
+.player figcaption {
+  margin-top: 6px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #880e4f;
+}
+
+.playlist { margin-top: 10px; margin-left: 24px; }
+.playlist li {
+  padding: 6px 10px;
+  border-bottom: 1px dotted #f1b6c9;
+  cursor: pointer;
+}
+.playlist li span { float: right; color: #8a6a77; }
+.playlist li:hover { background-color: #fde4ec; }
+.playlist li.active { font-weight: bold; color: #c2185b; background-color: #fde4ec; }
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.thumbs figure {
+  text-align: center;
+  padding: 6px;
+  background-color: #fff;
+  border: 1px solid #f1b6c9;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.thumbs figure:hover { border-color: #c2185b; }
+.thumbs figcaption { margin-top: 4px; font-size: 0.85rem; }
+.thumbs iframe { border: none; }

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="Author" content="Кушнірик Євген Олександрович">
+<meta name="Description" content="Інформація про товари фірми Rosa Bella у вигляді таблиць. Лабораторна робота №4, варіант 9.">
+<meta name="Keywords" content="Rosa Bella, косметика, таблиці, асортимент, знижки, доставка">
+<title>Rosa Bella у таблицях</title>
+<link rel="stylesheet" href="css/style.css" type="text/css" media="screen, print"
+      title="Основний стиль Rosa Bella" class="main-style">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml" sizes="any"
+      title="Іконка сайту Rosa Bella" class="site-icon" media="all">
+</head>
+<body>
+
+<div id="wrapper" class="page">
+
+  <header class="site-header" id="top">
+    <h1>Rosa Bella у таблицях</h1>
+    <h5 class="subtitle">Асортимент, програма знижок, графік роботи магазинів та умови доставки</h5>
+  </header>
+
+  <nav class="menu" lang="uk" dir="ltr">
+    <ul>
+      <li><a href="index.html" title="Сторінка автора">Про автора</a></li>
+      <li><a href="company.html" title="Сторінка фірми">Про фірму</a></li>
+      <li><a href="news.html" title="Новини фірми">Новини</a></li>
+      <li><a href="lists.html" title="Інформація у вигляді списків">Списки</a></li>
+      <li><a href="tables.html" title="Інформація у вигляді таблиць" class="current">Таблиці</a></li>
+      <li><a href="forms.html" title="Замовлення через форми">Форми</a></li>
+      <li><a href="svg.html" title="Векторна графіка SVG">SVG</a></li>
+      <li><a href="js.html" title="Динамічні елементи на JavaScript">JavaScript</a></li>
+      <li><a href="canvas.html" title="Растровий малюнок на полотні">Canvas</a></li>
+      <li><a href="media.html" title="Бібліотека аудіо та відео">Медіатека</a></li>
+      <li><a href="menu.html" title="Меню сайту" accesskey="m">Меню сайту</a></li>
+      <li><a href="https://github.com/kushnirykyevhen/vebproglab9" target="_blank">Репозиторій</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+
+    <main class="main main-wide">
+
+      <p class="page-toc-line">
+        На цій сторінці:
+        <a href="#assortment" title="Асортимент за виробниками">Асортимент</a>
+        <a href="#discounts" title="Програма знижок">Знижки</a>
+        <a href="#schedule" title="Графік роботи">Графік роботи</a>
+        <a href="#delivery" title="Умови доставки">Доставка</a>
+      </p>
+
+      <!-- =========================================================
+           Таблиця 1. Структура за варіантом №9.
+           <table>: cellpadding, class, style, title, lang
+           ========================================================= -->
+      <section class="article" id="assortment">
+        <h2>Асортимент за виробниками</h2>
+        <p>Товари згруповано за виробниками. Для кожного засобу вказано вид, марку, об'єм, рівень SPF, pH,
+          термін придатності після відкриття, рейтинг покупців та ціну.</p>
+
+        <div class="table-scroll">
+        <table class="tbl tbl-assort" id="tbl-assort" cellpadding="6" lang="uk"
+               title="Асортимент Rosa Bella за виробниками" style="width: 100%;">
+
+          <!-- <caption>: style, id -->
+          <caption id="cap-assort" style="font-weight: bold;">Таблиця 1. Асортимент косметики Rosa Bella (листопад 2026)</caption>
+
+          <!-- <colgroup>: char, class -->
+          <colgroup class="cg-num" char="."><col></colgroup>
+          <colgroup class="cg-product" char=".">
+            <col class="c-kind"><col class="c-brand">
+            <col class="c-small" span="4">
+          </colgroup>
+          <colgroup class="cg-rate" char="."><col></colgroup>
+          <colgroup class="cg-supply" char=",">
+            <col class="c-maker"><col class="c-price">
+          </colgroup>
+
+          <thead>
+            <!-- <tr>: align, charoff, valign, id -->
+            <tr id="hr-1" align="center" valign="middle" charoff="0">
+              <!-- <th>: headers, axis, rowspan, colspan -->
+              <th id="h-num" rowspan="3" axis="group">№</th>
+              <th id="h-prod" colspan="6" axis="product">Продукт</th>
+              <th id="h-rate" rowspan="3" axis="rating" abbr="Рейтинг">Рейтинг, ★</th>
+              <th id="h-supply" colspan="2" axis="supply">Постачання</th>
+            </tr>
+            <tr id="hr-2" align="center" valign="middle" charoff="0">
+              <th id="h-kind" rowspan="2" headers="h-prod" axis="product">Вид засобу</th>
+              <th id="h-char" colspan="5" headers="h-prod" axis="product">Характеристики</th>
+              <th id="h-maker" rowspan="2" headers="h-supply" axis="supply">Виробник</th>
+              <th id="h-price" rowspan="2" headers="h-supply" axis="supply">Ціна, грн</th>
+            </tr>
+            <tr id="hr-3" align="center" valign="middle" charoff="0">
+              <th id="h-brand" headers="h-prod h-char" axis="product">Марка</th>
+              <th id="h-vol" headers="h-prod h-char" axis="product">Об'єм, мл</th>
+              <th id="h-spf" headers="h-prod h-char" axis="product">SPF</th>
+              <th id="h-ph" headers="h-prod h-char" axis="product">pH</th>
+              <th id="h-term" headers="h-prod h-char" axis="product">Термін, міс.</th>
+            </tr>
+          </thead>
+
+          <!-- <tbody>: lang, char, charoff -->
+          <tbody class="grp grp-1" lang="fr" char="." charoff="2">
+            <tr id="r-1-1" align="left" valign="middle" charoff="0">
+              <td id="g1" class="num" rowspan="3" abbr="Dermia">1</td>
+              <td id="k-1-1" class="kind" abbr="Крем">Крем для обличчя</td>
+              <td id="b-1-1" class="brand" abbr="Aqua">Aqua Glow</td>
+              <td id="v-1-1" class="n">50</td>
+              <td id="s-1-1" class="n dash">—</td>
+              <td id="p-1-1" class="n">5.5</td>
+              <td id="t-1-1" class="n">12</td>
+              <td id="rt-1-1" class="n rate">4.8</td>
+              <td id="m-1" class="maker" rowspan="3" abbr="Франція">Dermia<br><small>Франція</small></td>
+              <td id="pr-1-1" class="n price">420</td>
+            </tr>
+            <tr id="r-1-2" align="left" valign="middle" charoff="0">
+              <td id="k-1-2" class="kind" abbr="Сироватка">Сироватка з гіалуроновою кислотою</td>
+              <td id="b-1-2" class="brand" abbr="Hyaluron">Hyaluron Pro</td>
+              <td id="v-1-2" class="n">30</td>
+              <td id="s-1-2" class="n dash">—</td>
+              <td id="p-1-2" class="n">5.0</td>
+              <td id="t-1-2" class="n">12</td>
+              <td id="rt-1-2" class="n rate">4.7</td>
+              <td id="pr-1-2" class="n price">560</td>
+            </tr>
+            <tr id="r-1-3" align="left" valign="middle" charoff="0">
+              <td id="k-1-3" class="kind" abbr="Флюїд">Сонцезахисний флюїд</td>
+              <td id="b-1-3" class="brand" abbr="Sun">Sun Shield</td>
+              <td id="v-1-3" class="n">40</td>
+              <td id="s-1-3" class="n spf">50</td>
+              <td id="p-1-3" class="n">6.0</td>
+              <td id="t-1-3" class="n">18</td>
+              <td id="rt-1-3" class="n rate top">4.9</td>
+              <td id="pr-1-3" class="n price">495</td>
+            </tr>
+          </tbody>
+
+          <!-- <tbody>: style, dir, align -->
+          <tbody class="grp grp-2" dir="ltr" align="left" style="background-color: #fff7fa;">
+            <tr id="r-2-1" align="left" valign="middle" charoff="0">
+              <td id="g2" class="num" rowspan="3" abbr="Lumiere">2</td>
+              <td id="k-2-1" class="kind" abbr="Туш">Туш для вій</td>
+              <td id="b-2-1" class="brand" abbr="Velvet">Black Velvet</td>
+              <td id="v-2-1" class="n">10</td>
+              <td id="s-2-1" class="n dash">—</td>
+              <td id="p-2-1" class="n dash">—</td>
+              <td id="t-2-1" class="n">6</td>
+              <td id="rt-2-1" class="n rate">4.6</td>
+              <td id="m-2" class="maker" rowspan="3" abbr="Італія">Lumiere<br><small>Італія</small></td>
+              <td id="pr-2-1" class="n price">260</td>
+            </tr>
+            <tr id="r-2-2" align="left" valign="middle" charoff="0">
+              <td id="k-2-2" class="kind" abbr="Помада">Помада</td>
+              <td id="b-2-2" class="brand" abbr="Rouge">Rouge Classic</td>
+              <td id="v-2-2" class="n">4</td>
+              <td id="s-2-2" class="n dash">—</td>
+              <td id="p-2-2" class="n dash">—</td>
+              <td id="t-2-2" class="n">24</td>
+              <td id="rt-2-2" class="n rate">4.5</td>
+              <td id="pr-2-2" class="n price">310</td>
+            </tr>
+            <tr id="r-2-3" align="left" valign="middle" charoff="0">
+              <td id="k-2-3" class="kind" abbr="Тональний">Тональний крем</td>
+              <td id="b-2-3" class="brand" abbr="Nude">Nude Skin</td>
+              <td id="v-2-3" class="n">30</td>
+              <td id="s-2-3" class="n spf">15</td>
+              <td id="p-2-3" class="n">6.5</td>
+              <td id="t-2-3" class="n">12</td>
+              <td id="rt-2-3" class="n rate">4.4</td>
+              <td id="pr-2-3" class="n price">380</td>
+            </tr>
+          </tbody>
+
+          <!-- третя група: обидва набори атрибутів <tbody> -->
+          <tbody class="grp grp-3" lang="pl" char="." charoff="2" dir="ltr" align="left" style="background-color: #fffafc;">
+            <tr id="r-3-1" align="left" valign="middle" charoff="0">
+              <td id="g3" class="num" rowspan="3" abbr="Naturelle">3</td>
+              <td id="k-3-1" class="kind" abbr="Шампунь">Шампунь</td>
+              <td id="b-3-1" class="brand" abbr="Silk">Silk Hair</td>
+              <td id="v-3-1" class="n">250</td>
+              <td id="s-3-1" class="n dash">—</td>
+              <td id="p-3-1" class="n">5.5</td>
+              <td id="t-3-1" class="n">24</td>
+              <td id="rt-3-1" class="n rate">4.3</td>
+              <td id="m-3" class="maker" rowspan="3" abbr="Польща">Naturelle<br><small>Польща</small></td>
+              <td id="pr-3-1" class="n price">185</td>
+            </tr>
+            <tr id="r-3-2" align="left" valign="middle" charoff="0">
+              <td id="k-3-2" class="kind" abbr="Бальзам">Бальзам-ополіскувач</td>
+              <td id="b-3-2" class="brand" abbr="Silk Balm">Silk Hair Balm</td>
+              <td id="v-3-2" class="n">200</td>
+              <td id="s-3-2" class="n dash">—</td>
+              <td id="p-3-2" class="n">4.5</td>
+              <td id="t-3-2" class="n">24</td>
+              <td id="rt-3-2" class="n rate">4.4</td>
+              <td id="pr-3-2" class="n price">210</td>
+            </tr>
+            <tr id="r-3-3" align="left" valign="middle" charoff="0">
+              <td id="k-3-3" class="kind" abbr="Маска">Маска для волосся</td>
+              <td id="b-3-3" class="brand" abbr="Repair">Repair Mask</td>
+              <td id="v-3-3" class="n">150</td>
+              <td id="s-3-3" class="n dash">—</td>
+              <td id="p-3-3" class="n">5.0</td>
+              <td id="t-3-3" class="n">18</td>
+              <td id="rt-3-3" class="n rate">4.6</td>
+              <td id="pr-3-3" class="n price">265</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr id="r-total" align="left" valign="middle" charoff="0">
+              <td id="f-sign" class="num" abbr="Разом">Σ</td>
+              <td id="f-kind" class="kind" abbr="9">Разом: 9 позицій</td>
+              <td id="f-brand" class="brand" abbr="9 марок">9 марок</td>
+              <td id="f-vol" class="n" abbr="764">764</td>
+              <td id="f-spf" class="n" abbr="2">2 з SPF</td>
+              <td id="f-ph" class="n" abbr="5.4">сер. 5.4</td>
+              <td id="f-term" class="n" abbr="16.7">сер. 16.7</td>
+              <td id="f-rate" class="n rate" abbr="4.6">сер. 4.6</td>
+              <td id="f-maker" class="maker" abbr="3">3 виробники</td>
+              <td id="f-price" class="n price" abbr="3085">3 085<br><small>сер. 343</small></td>
+            </tr>
+          </tfoot>
+        </table>
+        </div>
+        <p class="note">У стовпці «Рейтинг» найвищу оцінку виділено кольором. Ціни вказано з ПДВ.</p>
+      </section>
+
+      <!-- =========================================================
+           Таблиця 2. Програма знижок: td colspan, caption-side,
+           border-collapse: separate, border-spacing, empty-cells
+           ========================================================= -->
+      <section class="article" id="discounts">
+        <h2>Програма знижок Rosa Bella Club</h2>
+        <p>Знижка залежить від рівня клубної картки та групи товарів. Рівень картки визначається сумою
+          покупок за останні 12 місяців.</p>
+
+        <table class="tbl tbl-discount" id="tbl-discount" cellpadding="8" lang="uk"
+               title="Знижки за рівнями клубної картки" style="width: 100%;">
+          <caption id="cap-discount" style="font-style: italic;">Таблиця 2. Знижки за рівнями картки, %</caption>
+          <colgroup class="cg-level" char="."><col class="c-level"><col class="c-sum"></colgroup>
+          <colgroup class="cg-pct" char="."><col span="3"></colgroup>
+          <colgroup class="cg-gift" char="."><col class="c-gift"></colgroup>
+          <thead>
+            <tr id="d-head" align="center" valign="middle" charoff="0">
+              <th id="d-level" axis="level">Рівень картки</th>
+              <th id="d-sum" axis="level">Сума покупок, грн</th>
+              <th id="d-face" axis="group">Обличчя</th>
+              <th id="d-make" axis="group">Макіяж</th>
+              <th id="d-hair" axis="group">Волосся</th>
+              <th id="d-gift" axis="bonus">Подарунок</th>
+            </tr>
+          </thead>
+          <tbody lang="uk" char="." charoff="1">
+            <tr id="d-silver" align="left" valign="middle" charoff="0">
+              <td id="lv-silver" class="lvl lvl-silver" abbr="Silver">Silver</td>
+              <td id="sm-silver" class="n" abbr="до 3000">до 3 000</td>
+              <!-- <td colspan>: одна знижка на всі групи -->
+              <td id="pc-silver" class="pct" colspan="3" abbr="5%">5 % на всі групи товарів</td>
+              <td id="gf-silver" class="gift"></td>
+            </tr>
+            <tr id="d-gold" align="left" valign="middle" charoff="0">
+              <td id="lv-gold" class="lvl lvl-gold" abbr="Gold">Gold</td>
+              <td id="sm-gold" class="n" abbr="3000–10000">3 000 – 10 000</td>
+              <td id="pc-gold-1" class="pct" abbr="10%">10</td>
+              <td id="pc-gold-2" class="pct" colspan="2" abbr="7%">7</td>
+              <td id="gf-gold" class="gift" abbr="Пробник">Набір пробників</td>
+            </tr>
+            <tr id="d-platinum" align="left" valign="middle" charoff="0">
+              <td id="lv-plat" class="lvl lvl-plat" abbr="Platinum">Platinum</td>
+              <td id="sm-plat" class="n" abbr="від 10000">понад 10 000</td>
+              <td id="pc-plat-1" class="pct" abbr="15%">15</td>
+              <td id="pc-plat-2" class="pct" abbr="12%">12</td>
+              <td id="pc-plat-3" class="pct" abbr="10%">10</td>
+              <td id="gf-plat" class="gift" abbr="Косметичка">Косметичка + доставка 0 грн</td>
+            </tr>
+          </tbody>
+          <tbody dir="ltr" align="left" style="font-style: italic;">
+            <tr id="d-bday" align="left" valign="middle" charoff="0">
+              <td id="lv-bday" class="lvl" abbr="ДН">День народження</td>
+              <td id="sm-bday" class="n"></td>
+              <td id="pc-bday" class="pct" colspan="3" abbr="+5%">+5 % до знижки протягом 7 днів</td>
+              <td id="gf-bday" class="gift"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Порожні клітинки (немає подарунка або порогу суми) приховано правилом <code>empty-cells: hide</code>.</p>
+      </section>
+
+      <!-- =========================================================
+           Таблиця 3. Графік роботи: table-layout: fixed
+           ========================================================= -->
+      <section class="article" id="schedule">
+        <h2>Графік роботи магазинів</h2>
+        <p>Rosa Bella має три фірмові магазини та пункт видачі інтернет-замовлень.</p>
+
+        <table class="tbl tbl-schedule" id="tbl-schedule" cellpadding="6" lang="uk"
+               title="Графік роботи магазинів" style="width: 100%;">
+          <caption id="cap-schedule" style="text-align: right;">Таблиця 3. Години роботи (за київським часом)</caption>
+          <colgroup class="cg-shop" char="."><col class="c-shop"></colgroup>
+          <colgroup class="cg-days" char=":"><col span="7" class="c-day"></colgroup>
+          <thead>
+            <tr id="s-head" align="center" valign="middle" charoff="0">
+              <th id="s-shop" axis="shop">Магазин</th>
+              <th id="s-mon" axis="day">Пн</th><th id="s-tue" axis="day">Вт</th>
+              <th id="s-wed" axis="day">Ср</th><th id="s-thu" axis="day">Чт</th>
+              <th id="s-fri" axis="day">Пт</th><th id="s-sat" axis="day">Сб</th>
+              <th id="s-sun" axis="day">Нд</th>
+            </tr>
+          </thead>
+          <tbody lang="uk" char=":" charoff="2">
+            <tr id="sh-1" align="center" valign="middle" charoff="0">
+              <td id="shop-1" class="shop" abbr="Хрещатик">Київ, вул. Хрещатик, 15</td>
+              <td id="w-1" class="time" colspan="5" abbr="Пн–Пт">9:00 – 21:00</td>
+              <td id="we-1" class="time" colspan="2" abbr="Сб–Нд">10:00 – 20:00</td>
+            </tr>
+            <tr id="sh-2" align="center" valign="middle" charoff="0">
+              <td id="shop-2" class="shop" abbr="Львів">Львів, пл. Ринок, 8</td>
+              <td id="w-2" class="time" colspan="6" abbr="Пн–Сб">10:00 – 20:00</td>
+              <td id="we-2" class="time off" abbr="вихідний">вихідний</td>
+            </tr>
+            <tr id="sh-3" align="center" valign="middle" charoff="0">
+              <td id="shop-3" class="shop" abbr="Чернівці">Чернівці, вул. О. Кобилянської, 21</td>
+              <td id="w-3" class="time" colspan="7" abbr="щодня">щодня 9:00 – 20:00</td>
+            </tr>
+          </tbody>
+          <tbody dir="ltr" align="center" style="background-color: #fdeaf0;">
+            <tr id="sh-4" align="center" valign="middle" charoff="0">
+              <td id="shop-4" class="shop" abbr="Видача">Пункт видачі замовлень (Київ)</td>
+              <td id="w-4" class="time" colspan="5" abbr="Пн–Пт">8:00 – 22:00</td>
+              <td id="we-4a" class="time" abbr="Сб">9:00 – 18:00</td>
+              <td id="we-4b" class="time off" abbr="Нд">вихідний</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- =========================================================
+           Таблиця 4. Умови доставки — побудована з блоків <div>
+           за допомогою властивості display: table-*
+           ========================================================= -->
+      <section class="article" id="delivery">
+        <h2>Умови доставки</h2>
+        <p>Ця таблиця зверстана без тегу &lt;table&gt;: звичайні блоки &lt;div&gt; отримують табличну
+          поведінку через значення властивості <code>display</code>.</p>
+
+        <div class="css-table" id="css-delivery" title="Умови доставки">
+          <div class="css-caption">Таблиця 4. Способи доставки замовлень</div>
+          <div class="css-colgroup">
+            <div class="css-col col-way"></div>
+            <div class="css-col col-term"></div>
+            <div class="css-col col-cost"></div>
+          </div>
+          <div class="css-thead">
+            <div class="css-tr">
+              <div class="css-th">Спосіб доставки</div>
+              <div class="css-th">Термін</div>
+              <div class="css-th">Вартість</div>
+            </div>
+          </div>
+          <div class="css-tbody">
+            <div class="css-tr">
+              <div class="css-td">Нова пошта (відділення)</div>
+              <div class="css-td">1–2 дні</div>
+              <div class="css-td">за тарифами перевізника</div>
+            </div>
+            <div class="css-tr">
+              <div class="css-td">Кур'єр по Києву</div>
+              <div class="css-td">у день замовлення</div>
+              <div class="css-td">80 грн</div>
+            </div>
+            <div class="css-tr">
+              <div class="css-td">Самовивіз з магазину</div>
+              <div class="css-td">через 2 години</div>
+              <div class="css-td">безкоштовно</div>
+            </div>
+          </div>
+          <div class="css-tfoot">
+            <div class="css-tr">
+              <div class="css-td">Замовлення від 1 000 грн</div>
+              <div class="css-td">—</div>
+              <div class="css-td">доставка безкоштовна</div>
+            </div>
+          </div>
+        </div>
+
+        <p>Мінімальна сума замовлення
+          <span class="mini-table"><span class="mini-row"><span class="mini-cell">200 грн</span><span class="mini-cell">≈ 1 товар</span></span></span>
+          — таблиця всередині рядка тексту (<code>display: inline-table</code>).</p>
+      </section>
+
+      <p class="to-top">
+        <a href="#top" id="to-top" class="btn" title="На початок сторінки" accesskey="t" type="text/html">↑ На початок</a>
+        <a href="menu.html" id="to-menu" class="btn" title="Меню сайту" accesskey="m" type="text/html" rev="contents">Меню сайту</a>
+      </p>
+
+    </main>
+
+  </div>
+
+  <footer class="site-footer">
+    <small>© 2026 Rosa Bella (вигадана фірма). Автор сторінки: Кушнірик Євген Олександрович.</small>
+    <p class="footer-links"><a href="menu.html" title="Перейти до меню сайту">Меню сайту</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
